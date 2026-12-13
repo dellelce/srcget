@@ -18,9 +18,9 @@ $2 ~ ext && $2 !~ /\.sig$/ && !/pcre2/ \
 {
   line = $2
 
-  vers_cnt = split(line, vers_a, "/");
+  vers_cnt = vers_a_n = split(line, vers_a, "/");
 
-  for (idx in vers_a)
+  for (idx = 1; idx <= vers_a_n; idx++)
   {
    vers_i = vers_a[idx]
 

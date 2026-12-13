@@ -18,9 +18,9 @@ $0 ~ /[0-9]\.[0-9]\.[0-9]/ && $0 ~ ext && vers=="" \
   gsub(/[\/-]/, " ", line); 
   fext="."ext
   gsub(fext, " ", line);
-  split(line,a, " ");
+  a_n = split(line,a, " ");
 
-  for (x in a)
+  for (x = 1; x <= a_n; x++)
   {
     if (a[x] ~ /[0-9]\.[0-9]\.[0-9]/)
     {

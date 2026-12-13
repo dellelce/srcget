@@ -43,11 +43,11 @@ BEGIN {
 /glibc/&& $0 ~ ext && !/\.sig/ && !/ports/ && !/libidn/ && !/diff/ && !/linuxthreads/ && !/crypt/ \
 { 
   gsub(/[<>"]/, " ", $0);
-  cnt = split($0, a, " ");
+  cnt = a_n = split($0, a, " ");
 
   print "#DEBUG: line: "$0
 
-  for (i in a)
+  for (i = 1; i <= a_n; i++)
   {
     if (a[i] ~ ext)
     {

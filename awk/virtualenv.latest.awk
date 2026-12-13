@@ -16,9 +16,9 @@ $0 ~ ext && $0 ~ /[0-9]+\.[0-9]+\.[0-9]/ \
  line = $0
  gsub(/[<>"#]/, " ", line);
 
- line_cnt = split(line, line_a, " ");
+ line_cnt = line_a_n = split(line, line_a, " ");
 
- for (i in line_a)
+ for (i = 1; i <= line_a_n; i++)
  {
   item = line_a[i]
 

@@ -27,11 +27,11 @@ state == 1 && $0 ~ /[0-9]+\.[0-9]+/ && vers == "" \
   gsub(/"/, " ", line);
   gsub(/[<>\/]/, " ", line);
   gsub(/&nbsp;/, " ", line);
-  split(line, line_a, " ");
+  line_a_n = split(line, line_a, " ");
 
   print "#DEBUG: " line
 
-  for (idx in line_a)
+  for (idx = 1; idx <= line_a_n; idx++)
   {
     item=line_a[idx]
 

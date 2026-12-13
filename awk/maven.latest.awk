@@ -19,9 +19,9 @@ BEGIN {
 /[0-9]+\.[0-9]+\.[0-9]+/ && vers == "" && $0 ~ ext && !/-bin/ \
 {
   gsub(/[()"<>]/, " ");
-  split($0, array, " ");
+  array_n = split($0, array, " ");
 
-  for (idx in array)
+  for (idx = 1; idx <= array_n; idx++)
   {
     item = array[idx]
     if (item ~ /[0-9]+\.[0-9]+\.[0-9]+/ && item ~ /http/)

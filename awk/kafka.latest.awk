@@ -21,12 +21,12 @@ BEGIN {
 {
   line=$0
   gsub(/[<>]/, " ", line);
-  cnt = split(line, line_a, " ");
+  cnt = line_a_n = split(line, line_a, " ");
 
   print "#DEBUG: previous line: " other
   print "#DEBUG: ("cnt " tokens): " line
 
-  for (idx in line_a)
+  for (idx = 1; idx <= line_a_n; idx++)
   {
     item=line_a[idx]
     print "#DEBUG: iterating line: idx= " idx " item= "item

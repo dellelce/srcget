@@ -23,9 +23,9 @@ vers == "" && tolower($0) ~ /[0-9]+\.[0-9]+\.[0-9]+/ \
 
   gsub(/[<>"]/, " ", ll);
  
-  ll_cnt = split(ll, ll_a, " "); 
+  ll_cnt = ll_a_n = split(ll, ll_a, " "); 
 
-  for (idx in ll_a)
+  for (idx = 1; idx <= ll_a_n; idx++)
   {
     item = ll_a[idx];
 

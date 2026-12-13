@@ -18,11 +18,11 @@ $0 ~ /[0-9]+\.[0-9]+/ && $0 ~ ext && vers == "" \
   gsub(/"/, " ", line);
   gsub(/[<>]/, " ", line);
   gsub(/&nbsp;/, " ", line);
-  split(line, line_a, " ");
+  line_a_n = split(line, line_a, " ");
 
   print "#DEBUG: " ine
 
-  for (idx in line_a)
+  for (idx = 1; idx <= line_a_n; idx++)
   {
     item = line_a[idx]
 
@@ -34,7 +34,7 @@ $0 ~ /[0-9]+\.[0-9]+/ && $0 ~ ext && vers == "" \
       if (vers ~ /\.sig/ || vers ~ /\.asc/ || vers ~ /alpha/)  { print "#DEBUG: skipped: "vers; vers=""; continue; }
 
       sub("."ext, "", lightvers)
-      lv_cnt = split(lightvers, lightvers_a, "-");
+      lv_cnt = lightvers_a_n = split(lightvers, lightvers_a, "-");
       print "#DEBUG: light vers:" lightvers
       print "#DEBUG: light vers base:" lightvers_a[lv_cnt-1]
 
@@ -52,7 +52,7 @@ $0 ~ /[0-9]+\.[0-9]+/ && $0 ~ ext && vers == "" \
        }
       }
 
-      for (item_lv in lightvers_a)
+      for (item_lv = 1; item_lv <= lightvers_a_n; item_lv++)
       {
        lv_test = lightvers_a[item_lv]
 

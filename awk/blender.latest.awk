@@ -21,7 +21,7 @@ $0 ~ /[0-9]+\.[0-9]+/ && $0 ~ ext && $0 !~ /\.md5sum/ && $0 !~ /[ab]\./  && !/li
   gsub(/"/, " ", line);
   gsub(/[<>]/, " ", line);
   gsub(/&nbsp;/, " ", line);
-  split(line, line_a, " ");
+  line_a_n = split(line, line_a, " ");
 
   print "#DEBUG: " line
 
@@ -31,7 +31,7 @@ $0 ~ /[0-9]+\.[0-9]+/ && $0 ~ ext && $0 !~ /\.md5sum/ && $0 !~ /[ab]\./  && !/li
    next
   }
 
-  for (idx in line_a)
+  for (idx = 1; idx <= line_a_n; idx++)
   {
     item=line_a[idx]
     if (item ~ ext && item ~ /[0-9]+\./ && item !~ /\.sig/ && $0 ~ !/\.asc/)

@@ -27,9 +27,9 @@ END \
 {
   if (line != "")
   {
-    cnt = split(line, a)
+    cnt = a_n = split(line, a)
 
-    for (i in a)
+    for (i = 1; i <= a_n; i++)
     {
       if (a[i] ~ /[0-9]\.[0-9]+\.[0-9]+/) { vers = a[i] }
     }

@@ -16,9 +16,9 @@ BEGIN {
 
 $0 ~ ext && /src/ && vers == "" \
 {
-  split($0, vers_a)
+  vers_a_n = split($0, vers_a)
 
-  for (idx in vers_a)
+  for (idx = 1; idx <= vers_a_n; idx++)
   {
     if (vers_a[idx] ~ ext && vers == "")
     {

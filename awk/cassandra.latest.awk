@@ -13,24 +13,23 @@ BEGIN {
 
 # custom rules
 
-/latest-version/ && state = 0 { state = 1; next; }
-
-state = 1 && $0 ~ ext && vers=="" \
+# the download page no longer marks the latest version: take the first archive link
+$0 ~ ext && vers=="" \
 {
   line=$0
-  split(line, line_a, "\"");
+  line_a_n = split(line, line_a, "\"");
 
-  for (idx in line_a)
+  for (idx = 1; idx <= line_a_n; idx++)
   {
    item = line_a[idx]
 
    if (item ~ /[0-9]+\.[0-9]/ && item ~ ext)
    {
      vers_url = item
-     split(vers_url, vu_a, "/");
-     for (idx in vu_a)
+     vu_a_n = split(vers_url, vu_a, "/");
+     for (vu_idx = 1; vu_idx <= vu_a_n; vu_idx++)
      {
-      vu_item = vu_a[idx]
+      vu_item = vu_a[vu_idx]
       if (vu_item ~ /[0-9]$/) { vers = vu_item; state = 2; next; }
      }
    }

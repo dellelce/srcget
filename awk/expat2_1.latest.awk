@@ -17,10 +17,10 @@ $0 ~ /[0-9]+\.[0-9]+\.[0-9]+/ && /span/ && vers==""\
 {
   line = $0;
   gsub(/[<>]/, " ", line); 
-  split(line,a, " ");
+  a_n = split(line,a, " ");
   print "#DEBUG: "line
 
-  for (x in a)
+  for (x = 1; x <= a_n; x++)
   {
     if (a[x] ~ /[0-9]+\.[0-9]+\.[0-9]+/)
     {

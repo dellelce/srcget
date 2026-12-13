@@ -63,9 +63,9 @@ BEGIN {
 /rel[0-9]+/ \
 {
   gsub(/[<>"]/, " ", $0);
-  cnt = split($0, a, " ");
+  cnt = a_n = split($0, a, " ");
 
-  for (i in a)
+  for (i = 1; i <= a_n; i++)
   {
     if (a[i] ~ /\// && a[i] ~ /rel[0-9]+.[0-9]+/)
     {

@@ -17,9 +17,9 @@ BEGIN {
 $0 ~ ext && !/\.asc/ \
 {
   gsub(/[<>]/, "\"");
-  split($0, vers_a);
+  vers_a_n = split($0, vers_a);
 
-  for (item in vers_a)
+  for (item = 1; item <= vers_a_n; item++)
   {
     if (vers_a[item] ~ ext)
     {

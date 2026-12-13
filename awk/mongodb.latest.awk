@@ -26,9 +26,9 @@ $0 ~ ext && state == 0 \
   line = $0
   gsub(/[()"]/," ",line);
   gsub(/&quot;/," ",line);
-  split(line, vers_a, " ");
+  vers_a_n = split(line, vers_a, " ");
 
-  for (idx in vers_a)
+  for (idx = 1; idx <= vers_a_n; idx++)
   {
     vers_i = vers_a[idx]
 

@@ -17,17 +17,17 @@ ver == "" && stable == 1 && $0 ~ prefix && $0 ~ ext && !/\.asc/ && !/\.md5/ && !
 
  gsub(/["<>]/, " ", line);
 
- split(line, line_a, " ");
+ line_a_n = split(line, line_a, " ");
 
- for (i in line_a)
+ for (i = 1; i <= line_a_n; i++)
  {
   if (line_a[i] ~ ext)
   {
    target = line_a[i]
 
-   split(target, target_a, "/")
+   target_a_n = split(target, target_a, "/")
 
-   for (i1 in target_a)
+   for (i1 = 1; i1 <= target_a_n; i1++)
    {
     if (target_a[i1] ~ ext)
     {

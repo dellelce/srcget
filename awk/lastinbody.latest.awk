@@ -21,7 +21,7 @@ $0 ~ /[0-9]+\.[0-9]+/ && $0 ~ ext && $0 !~ /\.sig/ && $0 !~ /\.asc/ && $0 !~ /-r
   gsub(/"/, " ", line);
   gsub(/[<>]/, " ", line);
   gsub(/&nbsp;/, " ", line);
-  split(line, line_a, " ");
+  line_a_n = split(line, line_a, " ");
 
   print "#DEBUG: " line
   if (line ~ /\.md5/ || line ~ /\.sha256/ || line ~ /\.sig/) { print "#DEBUG: skipping line"; next; }
@@ -32,7 +32,7 @@ $0 ~ /[0-9]+\.[0-9]+/ && $0 ~ ext && $0 !~ /\.sig/ && $0 !~ /\.asc/ && $0 !~ /-r
    next
   }
 
-  for (idx in line_a)
+  for (idx = 1; idx <= line_a_n; idx++)
   {
     item=line_a[idx]
     if (item ~ ext && item ~ /[0-9]+\./ && item !~ /\.sig/ && $0 ~ !/\.asc/)

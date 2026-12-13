@@ -16,8 +16,8 @@ BEGIN {
 $0 ~ ext && ($0 ~ !/snapshot/ && !/\.sig/ && !/\.sha256/) \
 {
   gsub(/["<>]/, " ");
-  cnt = split($0, a, " ");
-  for (idx in a)
+  cnt = a_n = split($0, a, " ");
+  for (idx = 1; idx <= a_n; idx++)
   {
     item = a[idx]
     if (item ~ /[0-9]+.[0-9]+/ && item ~ ext)

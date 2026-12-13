@@ -17,9 +17,9 @@ BEGIN {
 /[0-9]+.[0-9]+.[0-9]+/ && /[cC]lown[Ff]ish/ && /[rR]elease/ && vers == "" \
 {
   gsub(/[<>]/," ");
-  split($0, array);
+  array_n = split($0, array);
 
-  for (item in array)
+  for (item = 1; item <= array_n; item++)
   {
     if (array[item] ~ /[0-9]+.[0-9]+.[0-9]+/)
     {

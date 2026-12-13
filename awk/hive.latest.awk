@@ -18,11 +18,11 @@ BEGIN {
   if ($0 ~ /alpha/ || $0 ~ /beta/) next;
 
   gsub(/[\/<>]/," ");
-  split($0, array);
+  array_n = split($0, array);
 
   print "#DEBUG: found = "$0
 
-  for (item in array)
+  for (item = 1; item <= array_n; item++)
   {
     if (array[item] ~ /[0-9]+.[0-9]+.[0-9]+/)
     {

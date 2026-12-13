@@ -20,9 +20,9 @@ state = 1 && $0 ~ ext && vers=="" \
 {
   line=$0
   gsub(/[<>]/, " ", line);
-  split(line,a);
+  a_n = split(line,a);
 
-  for (x in a)
+  for (x = 1; x <= a_n; x++)
   {
     if (a[x] ~ /[0-9]\.[0-9]\.[0-9]/)
     {
@@ -31,8 +31,8 @@ state = 1 && $0 ~ ext && vers=="" \
     }
   } 
   
-  split(vers_1,a_1, ":");
-  for (x in a_1)
+  a_1_n = split(vers_1,a_1, ":");
+  for (x = 1; x <= a_1_n; x++)
   {
     if (a_1[x] ~ /[0-9]\.[0-9]\.[0-9]/)
     {

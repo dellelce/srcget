@@ -23,10 +23,10 @@ $0 ~ ext && $0 ~ /[0-9]_/ && /\/archive\// && vers == "" \
 {
   line=$0
   gsub(/"/, " ", line);
-  cnt = split(line, line_a, " ");
+  cnt = line_a_n = split(line, line_a, " ");
   print "#DEBUG: cnt = " cnt " line = " line
 
-  for (idx in line_a)
+  for (idx = 1; idx <= line_a_n; idx++)
   {
     item = line_a[idx]
     print "#DEBUG: item = "item " idx = "idx

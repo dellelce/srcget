@@ -20,9 +20,9 @@ BEGIN {
  gsub(/"/, " ", line);
  gsub(/[<>]/, " ", line);
 
- vers_cnt = split(line, line_a, " ")
+ vers_cnt = line_a_n = split(line, line_a, " ")
 
- for (item in line_a)
+ for (item = 1; item <= line_a_n; item++)
  {
    val = line_a[item]
 

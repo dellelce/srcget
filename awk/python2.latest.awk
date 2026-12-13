@@ -24,9 +24,9 @@ state == 1 && $0 ~ /2\.[0-9]+\.[0-9]+/ && vers == "" \
  line = $0
  gsub(/[<>]/, " ", line);
  gsub(/"/, " ", line);
- split(line, vers_a, " ");
+ vers_a_n = split(line, vers_a, " ");
 
- for (idx in vers_a)
+ for (idx = 1; idx <= vers_a_n; idx++)
  {
    item = vers_a[idx];
    if (vers == "" && item ~ /[0-9]\.[0-9]+\.[0-9]+/)

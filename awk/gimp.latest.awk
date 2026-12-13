@@ -17,9 +17,9 @@ BEGIN {
 $0 ~ ext && vers == "" \
 {
   gsub(/[<>"]/, " ", $0);
-  split($0, array, " "); 
+  array_n = split($0, array, " "); 
  
-  for (idx in array)
+  for (idx = 1; idx <= array_n; idx++)
   {
      if (array[idx] ~ ext)
      {

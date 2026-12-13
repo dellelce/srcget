@@ -57,7 +57,7 @@ state == 0 && /Link--primary/ \
   gsub(/[:"]/, " ", line);
   gsub(/[<>]/, " ", line);
   print("#DEBUG: line after gsub: ", line);
-  cnt = split(line, line_a, " ");
+  cnt = line_a_n = split(line, line_a, " ");
   print "#DEBUG: link-primary line: " NR
 
   for (idx = 0; idx <= cnt; idx++)
@@ -113,10 +113,10 @@ state == 0 && $0 ~ ext && $0 ~ /[0-9]\./ && /\/archive\// && $0 !~ /-windows/ &&
   line=$0
   gsub(/"/, " ", line);
   gsub(/[<>]/, " ", line);
-  cnt = split(line, line_a, " ");
+  cnt = line_a_n = split(line, line_a, " ");
   print "#DEBUG: state = " state " cnt = " cnt " line = " line
 
-  for (idx in line_a)
+  for (idx = 1; idx <= line_a_n; idx++)
   {
     item = line_a[idx]
     print "#DEBUG: item = "item " idx = "idx

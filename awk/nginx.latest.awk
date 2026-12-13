@@ -16,9 +16,9 @@ BEGIN {
 {
  line = $0
  gsub(/[<>,]/, " ", line);
- cnt = split(line,vers_a, " ");
+ cnt = vers_a_n = split(line,vers_a, " ");
 
- for (idx in vers_a)
+ for (idx = 1; idx <= vers_a_n; idx++)
  {
    if (vers_a[idx] ~ /[0-9]+\.[0-9]+\.[0-9]+/)
    {

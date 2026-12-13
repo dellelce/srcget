@@ -21,7 +21,7 @@ version=="" && state == 1 && !/beta/ && /[0-9]+\.[0-9]+/ \
  line = $0;
  gsub(/"/, " ", line);
  gsub(/\//, " ", line);
- line_cnt = split(line, line_a, " ");
+ line_cnt = line_a_n = split(line, line_a, " ");
  print "#DEBUG: "line
 
  if (opt_match != "" && $0 !~ opt_match)
@@ -30,7 +30,7 @@ version=="" && state == 1 && !/beta/ && /[0-9]+\.[0-9]+/ \
   next
  }
 
- for (idx in line_a)
+ for (idx = 1; idx <= line_a_n; idx++)
  {
   item = line_a[idx];
 

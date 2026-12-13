@@ -42,9 +42,9 @@ $0 ~ ext && /[0-9]+\.[0-9]+\.[0-9]+/ && /libressl/ && !/latest/ && !/\.asc/ && !
   line = $0
   gsub(/["<>]/, " ", line);
 
-  split (line, line_a, " ");
+  line_a_n = split (line, line_a, " ");
 
-  for (idx in line_a)
+  for (idx = 1; idx <= line_a_n; idx++)
   {
     if (line_a[idx] ~ /[0-9]+\.[0-9]+\.[0-9]+/)
     {

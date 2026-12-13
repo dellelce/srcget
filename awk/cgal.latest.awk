@@ -64,10 +64,10 @@ BEGIN {
 /[0-9]+\.[0-9]+/ && !/beta/ \
 {
   gsub(/[<>"]/, " ", $0);
-  cnt = split($0, a, " ");
+  cnt = a_n = split($0, a, " ");
   print "#DEBUG: " $0
 
-  for (i in a)
+  for (i = 1; i <= a_n; i++)
   {
     if (state == 0 && a[i] == "CGAL") { state = 1; continue; }
     if (state == 1 && a[i] ~ /[0-9]+.[0-9]+/)

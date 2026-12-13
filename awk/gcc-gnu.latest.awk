@@ -32,7 +32,7 @@ function compare_versions(a, b)
   return a
 }
 
-function get_pkg_version(name)
+function get_pkg_version(name,    cnt, name_a, v, idx, i)
 {
  cnt = split(name, name_a, "[.-]")
  v = ""
@@ -68,11 +68,11 @@ $0 ~ pkgprofile && $0 ~ /[0-9]+\.[0-9]+/ && !/latest/ && !/beta/ && !/alpha/ && 
   gsub(/\//, " ", $0);
   gsub(/"/, " ", $0);
   gsub(/[<>-]/, " ", $0);
-  cnt = split($0, a, " ");
+  cnt = a_n = split($0, a, " ");
 
   print "#DEBUG: matched line: "$0
 
-  for (i in a)
+  for (i = 1; i <= a_n; i++)
   {
     if (a[i] ~ /[0-9]+\.[0-9]+/)
     {
